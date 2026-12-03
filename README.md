@@ -1,5 +1,3 @@
-# YouTube Clone (Frontend)
-
 A simple frontend YouTube clone built with plain HTML, CSS, and vanilla JavaScript. No frameworks or backend setup required.
 
 ## Features
@@ -29,3 +27,4 @@ A simple frontend YouTube clone built with plain HTML, CSS, and vanilla JavaScri
 
 - Thumbnails use placeholder images from Picsum and sample MP4 clips from Google's sample video bucket, so an internet connection is needed for media playback.
 - Likes, subscriptions, saved videos, watch history, comments, and added videos are persisted in the browser's `localStorage`.
+
