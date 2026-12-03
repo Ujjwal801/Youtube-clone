@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <button type="button" class="menu-icon" id="menuToggle" title="Toggle sidebar">☰</button>
+            <a href="#" class="brand-link" id="homeLogo">
+                <span class="youtube-icon">▶</span>
+                <span>YouTube</span>
+            </a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search">
+            <button type="button" id="searchButton" title="Search">🔍</button>
+        </div>
+
+        <div class="header-icons">
+            <button type="button" id="createBtn" title="Add video">＋</button>
+            <div class="notif-wrapper">
+                <button type="button" id="notifBtn" title="Notifications">🔔</button>
+                <div class="notif-dropdown hidden" id="notifDropdown">
+                    <div class="notif-header">Notifications</div>
+                    <div class="notif-item">
+                        <strong>Code Academy</strong> uploaded: CSS Grid vs Flexbox
+                        <span>9 days ago</span>
+                    </div>
+                    <div class="notif-item">
+                        <strong>Tech News</strong> uploaded: Latest Technology News
+                        <span>6 hours ago</span>
+                    </div>
+                    <div class="notif-item">
+                        <strong>Gaming Zone</strong> uploaded: Top 10 Games You Should Play
+                        <span>3 days ago</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile" title="User">U</div>
+        </div>
+    </header>
+
+    <div class="page">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="side-item active" data-section="home">🏠 <span>Home</span></a>
+            <a href="#" class="side-item" data-section="trending">🔥 <span>Trending</span></a>
+            <a href="#" class="side-item" data-section="subscriptions">📺 <span>Subscriptions</span></a>
+            <hr>
+            <a href="#" class="side-item" data-section="library">📚 <span>Library</span></a>
+            <a href="#" class="side-item" data-section="history">🕘 <span>History</span></a>
+            <a href="#" class="side-item" data-section="liked">👍 <span>Liked videos</span></a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+
+            <!-- Home / Feed View -->
+            <div id="homeView">
+                <div class="categories" id="categoriesBar">
+                    <button class="category active-category" data-category="All">All</button>
+                    <button class="category" data-category="Music">Music</button>
+                    <button class="category" data-category="Coding">Coding</button>
+                    <button class="category" data-category="Gaming">Gaming</button>
+                    <button class="category" data-category="Education">Education</button>
+                    <button class="category" data-category="News">News</button>
+                </div>
+
+                <h2 class="section-heading hidden" id="sectionHeading"></h2>
+
+                <section class="video-grid" id="videoGrid">
+                    <!-- Videos are added using JavaScript -->
+                </section>
+            </div>
+
+            <!-- Watch View -->
+            <div id="watchView" class="hidden">
+                <button type="button" class="back-btn" id="backHomeBtn">← Back to videos</button>
+
+                <div class="watch-layout">
+                    <div class="player-column">
+                        <div class="player-wrapper">
+                            <video id="videoPlayer" controls playsinline></video>
+                        </div>
+
+                        <h1 class="watch-title" id="watchTitle"></h1>
+
+                        <div class="watch-meta-row">
+                            <div class="watch-channel">
+                                <div class="channel-logo" id="watchChannelLogo"></div>
+                                <div>
+                                    <div class="watch-channel-name" id="watchChannelName"></div>
+                                    <div class="watch-sub-count" id="watchSubCount"></div>
+                                </div>
+                                <button type="button" class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+                            </div>
+
+                            <div class="watch-actions">
+                                <button type="button" class="action-btn" id="likeBtn">👍 <span id="likeCount">0</span></button>
+                                <button type="button" class="action-btn" id="saveBtn">🔖 <span id="saveText">Save</span></button>
+                                <button type="button" class="action-btn" id="shareBtn">↗ Share</button>
+                            </div>
+                        </div>
+
+                        <div class="description-box">
+                            <div class="description-stats" id="watchStats"></div>
+                            <p id="watchDescription"></p>
+                        </div>
+
+                        <section class="comments-section">
+                            <h3 id="commentsHeading">Comments</h3>
+                            <form class="comment-form" id="commentForm">
+                                <input type="text" id="commentInput" placeholder="Add a comment..." required>
+                                <button type="submit">Comment</button>
+                            </form>
+                            <div class="comments-list" id="commentsList"></div>
+                        </section>
+                    </div>
+
+                    <aside class="up-next-column">
+                        <h3>Up next</h3>
+                        <div class="up-next-list" id="upNextList"></div>
+                    </aside>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Simple Add Video Modal -->
+    <div class="modal-backdrop hidden" id="uploadModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Add Video</h3>
+                <button type="button" class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+            <form id="uploadForm" class="upload-form">
+                <label>
+                    Title
+                    <input type="text" id="newTitle" placeholder="Enter video title" required>
+                </label>
+                <label>
+                    Channel Name
+                    <input type="text" id="newChannel" placeholder="Enter channel name" required>
+                </label>
+                <label>
+                    Category
+                    <select id="newCategory">
+                        <option value="Coding">Coding</option>
+                        <option value="Music">Music</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Education">Education</option>
+                        <option value="News">News</option>
+                    </select>
+                </label>
+                <label>
+                    Description
+                    <textarea id="newDescription" rows="3" placeholder="Short description (optional)"></textarea>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="submit-btn">Post Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
